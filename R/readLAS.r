@@ -2,11 +2,11 @@
 #
 # PROGRAMMERS:
 #
-# jean-romain.roussel.1@ulaval.ca  -  https://github.com/Jean-Romain/rlas
+# info@r-lidar.com  -  https://github.com/r-lidar/rlas
 #
 # COPYRIGHT:
 #
-# Copyright 2016-2018 Jean-Romain Roussel
+# Copyright 2016-2026 Jean-Romain Roussel
 #
 # This file is part of rlas R package.
 #
@@ -55,8 +55,8 @@
 #' to display the \code{LASlib} documentation and the available filters.\cr\cr
 #' \strong{Transform:} the 'transform' argument allows transformation of the point cloud while reading files.
 #' \code{rlas} relies on the well-known \code{LASlib} library written by Martin Isenburg
-#' to read the binary files. Thus the package inherits the transform commands available in
-#' \href{https://rapidlasso.de/product-overview/}{LAStools}. To use these transformations the user can pass the
+#' to read the binary files. Thus the package inherits the transform commands available in LAStools.
+#' To use these transformations the user can pass the
 #' common commands from \code{LAStools} into the parameter \code{'transform'}. Type \code{read.las(transform = "-help")}
 #' to display the \code{LASlib} documentation and the available transformations.
 #'
@@ -73,6 +73,8 @@
 #' @param select character. select only columns of interest to save memory (see details)
 #' @param filter character. streaming filters - filter data while reading the file (see details)
 #' @param transform character. streaming transformation - transform data while reading the file (see details)
+#' @param ncores integer. Number of threads used to decode the points. 1 (default) decodes them
+#' sequentially, as in previous versions, to be backward compatible with lidR. 0 uses all the cores.
 #' @return A \code{data.table}
 #' @export
 #' @examples
@@ -83,7 +85,7 @@
 #' lasdata <- read.las(lasfile, filter = "-drop_intensity_below 80")
 #' lasdata <- read.las(lasfile, select = "xyzia")
 #' @useDynLib rlas, .registration = TRUE
-read.las = function(files, select = "*", filter = "", transform = "")
+read.las = function(files, select = "*", filter = "", transform = "", ncores = 1L)
 {
     if (filter == "-h" | filter == "-help")
       lasfilterusage()
@@ -95,7 +97,7 @@ read.las = function(files, select = "*", filter = "", transform = "")
       return(invisible())
 
   filter = paste(filter, transform)
-  stream.las(files, select = select, filter = filter)
+  stream.las(files, select = select, filter = filter, ncores = ncores)
 }
 
 #' Read header from a .las or .laz file
@@ -143,8 +145,11 @@ read.lasheader = function(file)
 #' @param ifiles,ofile characters. Streaming operations.
 #' @param polygons list. Internal use only.
 #' @export
-read_and_write.las = function(ifiles, ofile = "", select = "*", filter = "", polygons = list())
+read_and_write.las = function(ifiles, ofile = "", select = "*", filter = "", polygons = list(), ncores = 1L)
 {
+  if (!is.numeric(ncores) || length(ncores) != 1L || is.na(ncores) || ncores < 0 || ncores != round(ncores) || ncores > .Machine$integer.max)
+    stop("'ncores' must be a single non-negative integer", call. = FALSE)
+
   stream <- ofile != ""
 
   is_remote <- grepl("^https?://|^/vsi(curl|s3|gs|az|adls|oss|swift)/", ifiles)
@@ -164,7 +169,7 @@ read_and_write.las = function(ifiles, ofile = "", select = "*", filter = "", pol
   check_filter(filter)
 
   # C_reader handles the URL now that R isn't mangling it
-  raw_list <- C_reader(ifiles, ofile, select, filter, polygons)
+  raw_list <- C_reader(ifiles, ofile, select, filter, polygons, as.integer(ncores))
 
   data <- raw_list[1:3]
   data.table::setDT(data)

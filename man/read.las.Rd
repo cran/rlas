@@ -5,14 +5,15 @@
 \alias{read_and_write.las}
 \title{Read data from a .las or .laz file}
 \usage{
-read.las(files, select = "*", filter = "", transform = "")
+read.las(files, select = "*", filter = "", transform = "", ncores = 1L)
 
 read_and_write.las(
   ifiles,
   ofile = "",
   select = "*",
   filter = "",
-  polygons = list()
+  polygons = list(),
+  ncores = 1L
 )
 }
 \arguments{
@@ -23,6 +24,9 @@ read_and_write.las(
 \item{filter}{character. streaming filters - filter data while reading the file (see details)}
 
 \item{transform}{character. streaming transformation - transform data while reading the file (see details)}
+
+\item{ncores}{integer. Number of threads used to decode the points. 1 (default) decodes them
+sequentially, as in previous versions, to be backward compatible with lidR. 0 uses all the cores.}
 
 \item{ifiles, ofile}{characters. Streaming operations.}
 
@@ -59,8 +63,8 @@ common commands from \code{LAStools} into the parameter \code{'filter'}. Type \c
 to display the \code{LASlib} documentation and the available filters.\cr\cr
 \strong{Transform:} the 'transform' argument allows transformation of the point cloud while reading files.
 \code{rlas} relies on the well-known \code{LASlib} library written by Martin Isenburg
-to read the binary files. Thus the package inherits the transform commands available in
-\href{https://rapidlasso.de/product-overview/}{LAStools}. To use these transformations the user can pass the
+to read the binary files. Thus the package inherits the transform commands available in LAStools.
+To use these transformations the user can pass the
 common commands from \code{LAStools} into the parameter \code{'transform'}. Type \code{read.las(transform = "-help")}
 to display the \code{LASlib} documentation and the available transformations.
 }
