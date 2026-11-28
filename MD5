@@ -1,7 +1,7 @@
 8f0e2cd40e05189ec81232da84bd6e1a *COPYING
-868221cf23389ba08e3144ff6299057e *DESCRIPTION
+da7679a7cfa59e4ed9ba2b31191d7cae *DESCRIPTION
 bfc9da704c7763b9275d6f4100bda1a1 *NAMESPACE
-3038bb784516ebdb35b5d1cf5055ae76 *NEWS.md
+7cd7cdec9e43c359e85fbb4561b9d924 *NEWS.md
 295d0415571f3a8962f5379c35401c66 *R/RcppExports.R
 3a272261c8c8d7be6900ada2c91aed8d *R/altrep.R
 f8d1a4d92bf0cd7711b22b1fa8eaee1a *R/check_content.r
@@ -15,8 +15,8 @@ bf51ddbdb21e2b9f0173ae59cd8565ff *R/readLAS.r
 56f8fec68299dbc9d3f3d0d56033ebc6 *R/zzz.r
 2f7f0e74c5be3bede2fe0461bfa44f22 *README.md
 0513ced67884bcb39614d15070870521 *cleanup
-956f731afa9621990474ef54e97fa1d9 *configure
-b2326ef8d80bb2d7ddd434eee3930c7c *configure.ac
+06c4dfbd881d8a11df723a1892932bbf *configure
+737553cb2d69aadb3f9fa006d13bfada *configure.ac
 256a3a25b809b65743cdbd8e1fc6d1d7 *inst/COPYRIGHTS
 dc9f81c29e551d8dc877d84bb3d9289d *inst/extdata/example.copc.laz
 1e82961366f877cf15b5d636f58bc3bd *inst/extdata/example.las
@@ -186,8 +186,8 @@ d1c4792986df8c734af6d0019d607298 *src/LASzip/laszip_common_v2.hpp
 6e4e3a992b64df48888ee53585630e6c *src/LASzip/laszip_decompress_selective_v3.hpp
 0cfcb42956345e7fe0db3eec91d14971 *src/LASzip/mydefs.cpp
 bd7532112ed0666d316d6eff55a53928 *src/LASzip/mydefs.hpp
-f63c7521e23364b0da782d8eff76a70c *src/Makevars.in
-741da756a77f2baae4ac08ee490594b8 *src/Makevars.ucrt
+4a4203228725faf3e418e4ea63708cf0 *src/Makevars.in
+c1d2d8d5e7ea9537854555887bbb7e82 *src/Makevars.ucrt
 0cb583710edceda0f7be4727abd0b5fe *src/RcppExports.cpp
 86f42042d0df40256b5e20730244ca52 *src/altrep_compact_replication.cpp
 e5b785ae3048e28ab26b232c150f3691 *src/altrepisode.h
